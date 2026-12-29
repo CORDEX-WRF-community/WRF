@@ -3389,8 +3389,9 @@ CONTAINS
                    IVGTYP(I,J) == LCZ_9_TABLE      .or. IVGTYP(I,J) == LCZ_10_TABLE .or. IVGTYP(I,J) == LCZ_11_TABLE )THEN
                  Q2(I,J)  = (FVEGXY(I,J)*Q2MVXY(I,J) + (1.-FVEGXY(I,J))*Q2MBXY(I,J))*(1.-FRC_URB2D(I,J)) +   &
                              Q2_URB2D(I,J)*FRC_URB2D(I,J)
+                 ! SLUCM's TH2_URB2D is based on actual, not potential, temperature.
                  T2(I,J)  = (FVEGXY(I,J)*T2MVXY(I,J) + (1.-FVEGXY(I,J))*T2MBXY(I,J))*(1.-FRC_URB2D(I,J)) +   &
-                             (TH2_URB2D(i,j)/((1.E5/PSFC(i,j))**RCP))*FRC_URB2D(I,J)
+                             TH2_URB2D(I,J)*FRC_URB2D(I,J)
                  TH2(I,J) = T2(i,j)*(1.E5/PSFC(i,j))**RCP
                  U10(I,J)  = U10_URB2D(I,J)                       !urban
                  V10(I,J)  = V10_URB2D(I,J)                       !urban
